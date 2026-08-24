@@ -1,0 +1,598 @@
+/* ==========================================================================
+   VARIAVEIS E ESTILOS BASE
+   ========================================================================== */
+
+:root {
+    --bg-dark: #121212;
+    --bg-card: #1E1E1E;
+    --bg-accent: #181818;
+    --color-gold: #D4AF37;
+    --color-terracotta: #C0392B;
+    --color-green: #27AE60;
+    --text-primary: #F4F4F4;
+    --text-secondary: #B0B0B0;
+    --border-color: #2D2D2D;
+    --correct-bg: #1e3a29;
+    --correct-border: #27ae60;
+    --wrong-bg: #3a1e1e;
+    --wrong-border: #e74c3c;
+    --radius: 10px;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    line-height: 1.7;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Cinzel', serif;
+    color: var(--color-gold);
+}
+
+p {
+    margin-bottom: 1rem;
+    color: #e0e0e0;
+}
+
+strong {
+    color: var(--color-gold);
+}
+
+/* Indicador de progresso no topo */
+#progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-terracotta), var(--color-gold));
+    width: 0%;
+    z-index: 1000;
+}
+
+/* ==========================================================================
+   ESTILOS DE IMAGENS ADICIONADAS
+   ========================================================================== */
+
+.section-image-wrapper {
+    margin: 1.5rem 0;
+}
+
+.content-img {
+    width: 100%;
+    max-height: 380px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+}
+
+figcaption {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-top: 0.4rem;
+    font-style: italic;
+    text-align: center;
+}
+
+.card-image-container {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+}
+
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.card-item:hover .card-img {
+    transform: scale(1.05);
+}
+
+.culture-img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+   NAVEGAÇÃO
+   ========================================================================== */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    background-color: rgba(18, 18, 18, 0.95);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 6%;
+    border-bottom: 1px solid var(--border-color);
+    z-index: 999;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    font-size: 1.5rem;
+}
+
+.logo-title {
+    font-family: 'Cinzel', serif;
+    font-weight: 800;
+    color: var(--color-gold);
+    font-size: 1.2rem;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.navbar a {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.navbar a:hover {
+    color: var(--color-gold);
+}
+
+.btn-quiz-nav {
+    background-color: var(--color-gold);
+    color: #000 !important;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+}
+
+.btn-quiz-nav:hover {
+    background-color: #b89528;
+}
+
+/* ==========================================================================
+   SEÇÃO HERO
+   ========================================================================== */
+
+.hero-section {
+    background: linear-gradient(180deg, #000000 0%, #1e1205 100%);
+    padding: 6rem 6% 5rem;
+    text-align: center;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.hero-content {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.badge {
+    display: inline-block;
+    background-color: rgba(212, 175, 55, 0.15);
+    color: var(--color-gold);
+    border: 1px solid var(--color-gold);
+    padding: 0.3rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+}
+
+.hero-section h1 {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+}
+
+.hero-text {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.btn {
+    padding: 0.8rem 1.8rem;
+    border-radius: 6px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition);
+    font-size: 0.95rem;
+}
+
+.btn-primary {
+    background-color: var(--color-gold);
+    color: #000;
+}
+
+.btn-primary:hover {
+    background-color: #c49f2c;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--text-primary);
+}
+
+.btn-outline:hover {
+    background-color: var(--text-primary);
+    color: #000;
+}
+
+/* ==========================================================================
+   ESTRUTURA DAS SEÇÕES DE CONTEÚDO
+   ========================================================================== */
+
+.main-content {
+    padding: 0;
+}
+
+.section-block {
+    padding: 4.5rem 6%;
+}
+
+.bg-accent {
+    background-color: var(--bg-accent);
+}
+
+.section-title {
+    margin-bottom: 2.5rem;
+}
+
+.section-title.text-center {
+    text-align: center;
+}
+
+.section-title h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.divider {
+    width: 60px;
+    height: 3px;
+    background-color: var(--color-gold);
+}
+
+.divider.center {
+    margin: 0 auto;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+}
+
+/* Layout 2 Colunas */
+.two-columns {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 2.5rem;
+}
+
+.card-highlight {
+    background-color: var(--bg-card);
+    padding: 2rem;
+    border-radius: var(--radius);
+    border-left: 4px solid var(--color-gold);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+.card-highlight h3 {
+    margin-bottom: 1rem;
+}
+
+/* Grid de Cards de Personagens */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.card-item {
+    background-color: var(--bg-card);
+    padding: 1.8rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+}
+
+.card-item:hover {
+    border-color: var(--color-gold);
+    transform: translateY(-3px);
+}
+
+.card-tag {
+    font-size: 0.75rem;
+    color: var(--color-gold);
+    text-transform: uppercase;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.card-item h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.8rem;
+}
+
+/* Três colunas explicativas */
+.info-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.info-card {
+    background-color: var(--bg-card);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    border-top: 3px solid var(--color-terracotta);
+}
+
+.info-card h4 {
+    margin-bottom: 0.8rem;
+}
+
+/* Linha do Tempo */
+.timeline {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.timeline-step {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+.year {
+    font-family: 'Cinzel', serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: var(--color-gold);
+    min-width: 70px;
+    text-align: right;
+}
+
+.timeline-body {
+    background-color: var(--bg-card);
+    padding: 1.2rem 1.5rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+    flex: 1;
+}
+
+.timeline-body h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+}
+
+/* Grid de Cultura */
+.grid-culture {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+}
+
+.culture-item {
+    background-color: var(--bg-card);
+    padding: 1.8rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+}
+
+.culture-item h3 {
+    margin-bottom: 0.8rem;
+}
+
+/* ==========================================================================
+   QUIZ INTERATIVO
+   ========================================================================== */
+
+.quiz-wrapper {
+    max-width: 700px;
+    margin: 0 auto;
+    background-color: var(--bg-card);
+    padding: 2rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.quiz-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.badge-score {
+    background-color: #2a2a2a;
+    padding: 0.3rem 0.8rem;
+    border-radius: 15px;
+    border: 1px solid var(--border-color);
+}
+
+.progress-container {
+    width: 100%;
+    height: 6px;
+    background-color: #2a2a2a;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+}
+
+#quiz-progress {
+    height: 100%;
+    width: 14.28%;
+    background-color: var(--color-gold);
+    transition: width 0.3s ease;
+}
+
+.quiz-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+.options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.option-btn {
+    padding: 1rem;
+    background-color: #282828;
+    color: var(--text-primary);
+    border: 1px solid #3d3d3d;
+    border-radius: 6px;
+    text-align: left;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.option-btn:hover:not([disabled]) {
+    background-color: #333;
+    border-color: var(--color-gold);
+}
+
+.option-btn.correct {
+    background-color: var(--correct-bg) !important;
+    border-color: var(--correct-border) !important;
+}
+
+.option-btn.wrong {
+    background-color: var(--wrong-bg) !important;
+    border-color: var(--wrong-border) !important;
+}
+
+.explanation-box {
+    padding: 1rem;
+    border-radius: 6px;
+    background-color: #262626;
+    border-left: 3px solid var(--color-gold);
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+}
+
+.quiz-footer {
+    text-align: right;
+}
+
+.result-box {
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.score-circle {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 3px solid var(--color-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 1.5rem auto;
+    font-family: 'Cinzel', serif;
+    font-size: 1.8rem;
+    color: var(--color-gold);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================================================
+   RODAPÉ
+   ========================================================================== */
+
+.footer {
+    background-color: #080808;
+    text-align: center;
+    padding: 3rem 6%;
+    border-top: 1px solid var(--border-color);
+}
+
+.footer p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.quote {
+    margin-top: 1.5rem;
+    font-style: italic;
+    color: var(--color-gold);
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE (MOBILE)
+   ========================================================================== */
+
+@media (max-width: 800px) {
+    .navbar {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .navbar ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.8rem;
+    }
+
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+
+    .two-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline-step {
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+
+    .year {
+        text-align: left;
+    }
+}
